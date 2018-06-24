@@ -10,6 +10,8 @@ It’s task organization task. If you firebase project then you have to change a
 
 firebase deploy without project option takes this value from `.firebaserc` (https://firebase.google.com/docs/cli/#source_control_and_project_aliases). “Project aliases for firebase projects are defined in the .firebaserc file. While using an alias, all project-specific commands (like firebase deploy or firebase data:get) will run against the currently used project. If only one alias is defined in your project directory it will be used automatically.”
 
+**Q: Is ‘firebase deploy’ command necessary to run the project locally, or is `yarn install` + `yarn start` sufficient to develop this project locally?**
+If you use existing firebase project then you need only `npm|yarn start`
 
 
 
