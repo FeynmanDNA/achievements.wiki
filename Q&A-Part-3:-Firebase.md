@@ -6,4 +6,10 @@ Firebase db configured at `/src/achievementsApp/config.js`.
 
 It’s task organization task. If you firebase project then you have to change all related files. I’ll add that note to README
 
+**Q: what role does the `.firebaserc` file play in determining the firebase database?**
+
+firebase deploy without project option takes this value from `.firebaserc` (https://firebase.google.com/docs/cli/#source_control_and_project_aliases). “Project aliases for firebase projects are defined in the .firebaserc file. While using an alias, all project-specific commands (like firebase deploy or firebase data:get) will run against the currently used project. If only one alias is defined in your project directory it will be used automatically.”
+
+
+
 
