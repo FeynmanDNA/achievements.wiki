@@ -1,2 +1,0 @@
-* SideBar here?
-* Side2?
