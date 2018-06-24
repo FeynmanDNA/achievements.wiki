@@ -22,7 +22,8 @@ The UI library we use is [Material-UI](https://material-ui.com/). `<Typography /
 
 **Q: `APP_SETTING` from `/src/achievementsApp/config.js` is in charge of  `<AppBar />`’s color, either “inherit” or “primary”. In the source file, it is defined as:   `isSuggesting: window.location.href.includes("isSuggesting=true")`. What does the `isSuggesting` do? And “inherit” is defined as white right?**
 
-`isSuggesting` is just URL flag that enables some visualization features like alternative colors and buttons. In fact, it’s just a temporary thing, eventually all changes under this flag should be merged in basic version or removed.
+`window.location.href.includes("isSuggesting=true")` is to detect the URL query parameter `isSuggesting`. `isSuggesting` is just URL flag that enables some visualization features like alternative colors and buttons. In fact, it’s just a temporary thing, eventually all changes under this flag should be merged in basic version or removed.
+
 To specify `isSuggesting` flag manually in URL, add the URL parameter before the hash router's `#`, like `https://achievements-dev.firebaseapp.com/?isSuggesting=true#/home`
 
 **Q: What is the difference between Cohort and Cohorts in src/containers**
