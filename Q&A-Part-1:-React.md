@@ -20,9 +20,10 @@ It’s splitting code by connected and presentational components. Items at `/src
 
 The UI library we use is [Material-UI](https://material-ui.com/). `<Typography />` is one of Material-UI's components that make it easier to develop with consistent styles. 
 
-**Q: APP_SETTING from src/achievementsApp/config.js is in charge of  <AppBar />’s color, either “inherit” or “primary”. In the source file, it is defined as:   `isSuggesting: window.location.href.includes("isSuggesting=true")`. What does the isSuggesting do? And “inherit” is defined as white right?**
+**Q: `APP_SETTING` from `/src/achievementsApp/config.js` is in charge of  `<AppBar />`’s color, either “inherit” or “primary”. In the source file, it is defined as:   `isSuggesting: window.location.href.includes("isSuggesting=true")`. What does the `isSuggesting` do? And “inherit” is defined as white right?**
 
-`isSuggesting` is just flag that enables some visualization features like alternative colors and buttons. If fact, it’s just a temporary thing, eventually all changes under this flag should be merged in basic version or removed.
+`isSuggesting` is just URL flag that enables some visualization features like alternative colors and buttons. In fact, it’s just a temporary thing, eventually all changes under this flag should be merged in basic version or removed.
+To specify `isSuggesting` flag manually in URL, add the URL parameter before the hash router's `#`, like `https://achievements-dev.firebaseapp.com/?isSuggesting=true#/home`
 
 **Q: What is the difference between Cohort and Cohorts in src/containers**
 
@@ -35,3 +36,5 @@ From https://medium.com/@pshrmn/a-simple-react-router-v4-tutorial-7f23ff27adf.
 **Q: Some of the Components in this app are returning `<Fragment>{child elements}</Fragment>`. What is the `<Fragment />` here?**
 
 `<Fragment>` is from React official library. We can use `<Fragment>` or `<React.Fragment>` to wrap multiple elements, since “Adjacent JSX elements must be wrapped in an enclosing tag”, instead of keep using `<div></div>`. 
+
+
