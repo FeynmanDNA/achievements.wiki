@@ -46,12 +46,19 @@ For example, the domains we have for this project are `https://achievements-prod
 
 **Q: Where does `/src/firebase.json` and `/src/.firebaserc` come from?**
 
-[Frebase Youtube Tutorial](https://www.youtube.com/watch?time_continue=17&v=meofoNuK3vo)
+[Frebase Youtube Tutorial](https://www.youtube.com/watch?time_continue=17&v=meofoNuK3vo) and [official doc](https://firebase.google.com/docs/cli/) 
+
 To get your app deployed using Firebase, you can use Firebase CLI. 
 > The Firebase CLI makes it easy to **set up** a new Hosting project, **run a local development server**, and **deploy** content.
 
+With `Node.js`, you can install the Firebase CLI using npm (the Node Package Manager) by running the following command:
+`npm install -g firebase-tools`
 
+After you have installed the Firebase CLI, and **you are in the local Firebase directory**, you can initiate a new Firebase project with `firebase init`. 
 
+**Note:** The firebase init command does not create a new directory. If you're starting a new app, you must first make a directory, then run firebase init from within that directory.
+
+The `firebase init` command creates a **`firebase.json`** configuration file in the root of your project directory. And project `alias` definitions are written to a **`.firebaserc`** file inside your project directory.
 
 
 
