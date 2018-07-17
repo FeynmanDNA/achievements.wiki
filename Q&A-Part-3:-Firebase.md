@@ -1,3 +1,24 @@
+**Q: What is Firebase doing in this app?**
+
+Firebase is **Backend as a Service(BaaS)**. It can do analytics, adwords, authentication, NOSQL database, hosting via globally distributed CDNs. It is on the cloud with stability, security and scalability issues taken care of by the cloud provider -- Google. 
+
+It provides a realtime database, based on JSON/NoSQL. The values can be changed with simple functions [from doc](https://firebase.google.com/docs/reference/js/firebase.database.Reference):
+> You can reference the root or child location in your Database by calling `firebase.database().ref()` or `firebase.database().ref("child/path")`.
+
+> Writing is done with the `set()` method and reading can be done with the `on()` method
+
+For eg: 
+```javascript
+let ref = firebase.database().ref(`/problems/${uid}`);
+let ref = firebase.database().ref(`/problems/${uid}/${key}`);
+```
+
+It can integrate with authentication methods: `firebase.auth().signOut()`, `firebase.auth().currentUser.uid`, `const user = firebase.auth().currentUser;`, or
+```javascript
+    const currentUserId =
+      firebase.auth().currentUser && firebase.auth().currentUser.uid;
+```
+
 **Q: Where are I find the gateway URLs to different firebase database?**
 
 Firebase db configured at `/src/achievementsApp/config.js`.
@@ -17,7 +38,22 @@ If you use existing firebase project then you need only `npm|yarn start`
 **Q: What is Firebase hosting?**
 
 According to Google Firebase [firebase hosting docs](https://firebase.google.com/docs/hosting/):
-> "You can now build an entire application purely with static files like HTML, CSS, and JS. Firebase hosting is tailored for frontend applications. Firebase hosting is a **developer-focused, static web hosting provider** that is fast, secure, and reliable. No matter where the user, the content is delivered fast. Files deployed to **Firebase hosting are cached on SSDs at CDN servers around the world**... Your users get a reliable low-latency experience. And every site is served over secure connection. Firebase hosting **automatically provisions and configures an SSL certificate** for each site deployed. Deploying your app from a local directory to the web **only takes one command**.
+> "You can now build an entire application purely with static files like HTML, CSS, and JS. Firebase hosting is tailored for frontend applications. Firebase hosting is a **developer-focused, static web hosting provider** that is fast, secure, and reliable. No matter where the user, the content is delivered fast. Files deployed to **Firebase hosting are cached on SSDs at CDN edges around the world**... Your users get a reliable low-latency experience. And every site is served over secure connection. Firebase hosting **automatically provisions and configures an SSL certificate** for each site deployed. Deploying your app from a local directory to the web **only takes one command**."
+
+>"Hosting gives your project a subdomain on the `firebaseapp.com` domain. Using the `Firebase CLI`, you can deploy files from local directories on your computer to your Hosting server."
+
+For example, the domains we have for this project are `https://achievements-prod.firebaseapp.com/` and `https://achievements-dev.firebaseapp.com/`.
+
+**Q: Where does `/src/firebase.json` and `/src/.firebaserc` come from?**
+
+[Frebase Youtube Tutorial](https://www.youtube.com/watch?time_continue=17&v=meofoNuK3vo)
+To get your app deployed using Firebase, you can use Firebase CLI. 
+> The Firebase CLI makes it easy to **set up** a new Hosting project, **run a local development server**, and **deploy** content.
+
+
+
+
+
 
 
 
