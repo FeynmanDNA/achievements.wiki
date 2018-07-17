@@ -44,6 +44,9 @@ According to Google Firebase [firebase hosting docs](https://firebase.google.com
 
 For example, the domains we have for this project are `https://achievements-prod.firebaseapp.com/` and `https://achievements-dev.firebaseapp.com/`.
 
+**Note:** SSL only:
+> Firebase Hosting is SSL-only, meaning that content is only served over HTTPS. As you are developing your application, make sure that all external resources that are not hosted on Firebase Hosting are loaded over SSL (HTTPS), including any external scripts. Most browsers do not allow users to load "mixed content" (SSL and non-SSL traffic).
+
 **Q: Where does `/src/firebase.json` and `/src/.firebaserc` come from?**
 
 [Frebase Youtube Tutorial](https://www.youtube.com/watch?time_continue=17&v=meofoNuK3vo) and [official doc](https://firebase.google.com/docs/cli/) 
@@ -58,10 +61,8 @@ After you have installed the Firebase CLI, and **you are in the local Firebase d
 
 **Note:** The firebase init command does not create a new directory. If you're starting a new app, you must first make a directory, then run firebase init from within that directory.
 
-The `firebase init` command creates a **`firebase.json`** configuration file in the root of your project directory. And project `alias` definitions are written to a **`.firebaserc`** file inside your project directory.
+The `firebase init` command creates a **`firebase.json`** configuration file in the root of your project directory. And project `alias` definitions are written to a **`.firebaserc`** file, for project information,  inside your project directory.
 
-
-
-
+For the `/src/firebase.json` file, you can configure the Realtime Database of Firebase rules, and Firebase Hosting rules. 
 
 
