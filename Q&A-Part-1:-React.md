@@ -1,3 +1,31 @@
+**Q: How does React manipulate HTML elements, similar to plain JS?**
+
+_from Kent Dodds' Egghead [tutorial](https://egghead.io/lessons/react-create-html-elements-with-react-s-createelement-api)_
+
+In plain JS, a HTML DOM can be manipulated with `createElement`, `textContent`, `innerHTML`, `insertAdjacentElement`, `appendChild` and etc:
+```HTML
+<div id="root"></div>
+<script>
+  var element = document.createElement("div");
+  element.textContent = "Hello world";
+  element.className = "container";
+  document.getElementById("root").appendChild(element);
+</script>
+```
+In **React**, it provides an API/library to manipulate the HTML DOM through its own **React Element** (object representation of the HTML DOM, or virtual DOM):
+```HTML
+<div id="root"></div>
+<script>
+  var element = React.createElement(
+    "div",
+    {className: "container"},
+    "Hello world"
+  );
+  ReactDOM.render(element, document.getElementById("root"));
+</script>
+```
+The most fundamental building block of React is **React Element**. JSX and `React.Component` makes generating React Elements easier.
+
 **Q: What is the structure of the React app?**
 ```
 /src/
