@@ -42,7 +42,7 @@ Firebase console is at `https://console.firebase.google.com`. From that web page
 ```
 you can retrieve and data from the Firebase Realtime Database by `firebase.database().ref()`. You can synchronize any changes using the `.on()` function (reading can be done with the `on()` method). 
 
-To use the Realtime Database, go to the console's Database tab, and edit the **rules**. To use the database, the rules can be set to:
+To use the Realtime Database, go to the console's Database tab, and edit the **rules**. To use the database in real-time, the rules can be set to (only during development):
 ```
 {
   "rules": {
