@@ -24,6 +24,10 @@ It can integrate with authentication methods: `firebase.auth().signOut()`, `fire
 [Firecast video](https://www.youtube.com/watch?v=k1D0_wFlXgo) + 
 [Firebase Doc](https://firebase.google.com/docs/web/setup?authuser=0)
 
+Add Firebase to your app
+
+To add Firebase to your app, you'll need a **Firebase project** and **a short snippet of initialization code** that has a few details about your project.
+
 Firebase console is at `https://console.firebase.google.com`. From that web page, go to or create a new Firebase project, and click **Add Firebase to your web app**. And it will display all the initialization code you need to get started, for example:
 ```html
 <script src="https://www.gstatic.com/firebasejs/5.2.0/firebase.js"></script>
@@ -80,6 +84,35 @@ A simple example of how to use plain javascript to read data from our dev-databa
 	  ));
 	</script>
   </body>
+```
+
+The Firebase SDK is also available on **npm**, which is used in this react-app. Install the `firebase` npm package and save it to `package.json`:
+```
+$ npm install firebase --save
+```
+
+To use the module in your application, `require` it from any JavaScript file:
+```
+var firebase = require("firebase");
+```
+
+If you are using ES2015, you can `import` the module instead:
+```
+import firebase from "firebase";
+```
+Then, initialize the Firebase SDK using the code snippet from above:
+```javascript
+// Initialize Firebase
+const config = {
+  apiKey: "AIzaSyA232bBlzWT0fl3ST_KVC3Aay41yTMz5vM",
+  authDomain: "achievements-dev.firebaseapp.com",
+  databaseURL: "https://achievements-dev.firebaseio.com",
+  projectId: "achievements-dev",
+  storageBucket: "achievements-dev.appspot.com",
+  messagingSenderId: "479020625755"
+};
+
+firebase.initializeApp(config);
 ```
 
 **Q: What is Firebase hosting?**
