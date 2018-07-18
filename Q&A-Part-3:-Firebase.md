@@ -2,7 +2,7 @@
 
 Firebase is **Backend as a Service(BaaS)**. It can do analytics, adwords, authentication, NOSQL database, hosting via globally distributed CDNs. It is on the cloud with stability, security and scalability issues taken care of by the cloud provider -- Google. 
 
-It provides a realtime database, based on JSON/NoSQL. The values can be changed with simple functions [from doc](https://firebase.google.com/docs/reference/js/firebase.database.Reference):
+It provides a realtime database, based on JSON/NOSQL. The values can be changed with simple functions [from doc](https://firebase.google.com/docs/reference/js/firebase.database.Reference):
 > You can reference the root or child location in your Database by calling `firebase.database().ref()` or `firebase.database().ref("child/path")`.
 
 > Writing is done with the `set()` method and reading can be done with the `on()` method
@@ -19,6 +19,39 @@ It can integrate with authentication methods: `firebase.auth().signOut()`, `fire
       firebase.auth().currentUser && firebase.auth().currentUser.uid;
 ```
 
+**Q: How to get started with Firebase on the web?**
+
+[Firecast video](https://www.youtube.com/watch?v=k1D0_wFlXgo) + 
+[Firebase Doc](https://firebase.google.com/docs/web/setup?authuser=0)
+
+Firebase console is at `https://console.firebase.google.com`. From that web page, go to or create a new Firebase project, and click **Add Firebase to your web app**. And it will display all the initialization code you need to get started, for example:
+```html
+<script src="https://www.gstatic.com/firebasejs/5.2.0/firebase.js"></script>
+<script>
+  // Initialize Firebase
+  var config = {
+    apiKey: "AIzaSyA232bBlzWT0fl3ST_KVC3Aay41yTMz5vM",
+    authDomain: "achievements-dev.firebaseapp.com",
+    databaseURL: "https://achievements-dev.firebaseio.com",
+    projectId: "achievements-dev",
+    storageBucket: "achievements-dev.appspot.com",
+    messagingSenderId: "479020625755"
+  };
+  firebase.initializeApp(config);
+</script>
+```
+you can retrieve and data from the Firebase Realtime Database by `firebase.database().ref()`. You can synchronize any changes using the `.on()` function. 
+
+To use the Realtime Database, go to the console's Database tab, and edit the **rules**. To use the database, the rules can be set to:
+```
+{
+  "rules": {
+    ".read": true,
+    ".write": true,
+  },
+}
+```
+
 **Q: What is Firebase hosting?**
 
 According to Google Firebase [firebase hosting docs](https://firebase.google.com/docs/hosting/):
@@ -33,7 +66,7 @@ For example, the domains we have for this project are `https://achievements-prod
 
 **Q: Where does `/src/firebase.json` and `/src/.firebaserc` come from?**
 
-[Frebase Youtube Tutorial](https://www.youtube.com/watch?time_continue=17&v=meofoNuK3vo) and [official doc](https://firebase.google.com/docs/cli/) 
+[Frebase Youtube Tutorial](https://www.youtube.com/watch?time_continue=17&v=meofoNuK3vo) and [official doc](https://firebase.google.com/docs/cli/):
 
 To get your app deployed using Firebase, you can use Firebase CLI. 
 > The Firebase CLI makes it easy to **set up** a new Hosting project, **run a local development server**, and **deploy** content.
