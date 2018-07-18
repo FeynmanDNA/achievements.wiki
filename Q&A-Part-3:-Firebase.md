@@ -40,7 +40,7 @@ Firebase console is at `https://console.firebase.google.com`. From that web page
   firebase.initializeApp(config);
 </script>
 ```
-you can retrieve and data from the Firebase Realtime Database by `firebase.database().ref()`. You can synchronize any changes using the `.on()` function. 
+you can retrieve and data from the Firebase Realtime Database by `firebase.database().ref()`. You can synchronize any changes using the `.on()` function (reading can be done with the `on()` method). 
 
 To use the Realtime Database, go to the console's Database tab, and edit the **rules**. To use the database, the rules can be set to:
 ```
@@ -50,6 +50,36 @@ To use the Realtime Database, go to the console's Database tab, and edit the **r
     ".write": true,
   },
 }
+```
+In fact, the `/database.rules.json` is a copy of the Firebase Realtime Database rules.
+
+A simple example of how to use plain javascript to read data from our dev-database is:
+```html
+  <body>
+	<h1 id="getData"></h1>
+
+	<script src="https://www.gstatic.com/firebasejs/5.2.0/firebase.js"></script>
+	<script>
+	  // Initialize Firebase
+	  var config = {
+		apiKey: "AIzaSyA232bBlzWT0fl3ST_KVC3Aay41yTMz5vM",
+		authDomain: "achievements-dev.firebaseapp.com",
+		databaseURL: "https://achievements-dev.firebaseio.com",
+		projectId: "achievements-dev",
+		storageBucket: "achievements-dev.appspot.com",
+		messagingSenderId: "479020625755"
+	  };
+	  firebase.initializeApp(config);
+
+	  var DataDisplay = document.getElementById('getData');
+	  var dbRef = firebase.database().ref().child("cohorts").child("-L61ooCve_FATtCwJd9O").child("description");
+	  console.log("dbRef is: ", dbRef);
+	  // .on() to read data from Firebase database
+	  dbRef.on('value', data => (
+		DataDisplay.innerText = data.val()
+	  ));
+	</script>
+  </body>
 ```
 
 **Q: What is Firebase hosting?**
