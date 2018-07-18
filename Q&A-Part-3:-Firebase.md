@@ -115,6 +115,16 @@ const config = {
 firebase.initializeApp(config);
 ```
 
+**Q: Is it safe to expose our app's Firebase API key to the public?**
+
+[Very helpful Stackoverflow answer](https://stackoverflow.com/questions/37482366/is-it-safe-to-expose-firebase-apikey-to-the-public/40962187):
+
+So this API key locates the Firebase project on the Google server, and it is in fact required for clients to access your Firebase project information. The important security consideration here should be some thoughtful Firebase Realtime Database **rules** (a JSON file) and configuration. 
+
+**Q: How do we understand the Firebase Realtime Database Rules?**
+
+https://firebase.google.com/docs/database/security/ and https://www.youtube.com/watch?time_continue=381&v=PUBnlbjZFAI
+ 
 **Q: What is Firebase hosting?**
 
 According to Google Firebase [firebase hosting docs](https://firebase.google.com/docs/hosting/):
