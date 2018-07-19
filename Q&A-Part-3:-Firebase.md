@@ -2,21 +2,40 @@
 
 Firebase is **Backend as a Service(BaaS)**. It can do analytics, adwords, authentication, NOSQL database, hosting via globally distributed CDNs. It is on the cloud with stability, security and scalability issues taken care of by the cloud provider -- Google. 
 
-It provides a realtime database, based on JSON/NOSQL. The values can be changed with simple functions [from doc](https://firebase.google.com/docs/reference/js/firebase.database.Reference):
-> You can reference the root or child location in your Database by calling `firebase.database().ref()` or `firebase.database().ref("child/path")`.
+It provides a **realtime database**, based on JSON/NOSQL. The values can be changed with simple functions [from doc](https://firebase.google.com/docs/reference/js/firebase.database.Reference):
+> You can **reference the root or child location in your Database **by calling **`firebase.database().ref()`** or **`firebase.database().ref("child/path")`**.
 
-> Writing is done with the `set()` method and reading can be done with the `on()` method
+> **Writing is done with the `set()` method** and **reading can be done with the `on()` method**
 
-For eg: 
+```javascript
+this.state = {speed: 10};
+
+componentDidMount() {
+  const rootRef = firebase.database().ref().child('react');
+  const speedRef = rootRef.child('speed');
+  speedRef.on("value", snapshot => {
+    this.setState({
+      speed: snapshot.val(),
+    });
+  );
+}
+```
+`.on('value', () => {})` creates a realtime listener and allows us to synchronize date objects in realtime, and we always attach it onto a reference that points at a spot in our database (from this [Frecase](https://www.youtube.com/watch?v=p4XTMvagQ2Q&index=14&list=PLl-K7zZEsYLmnJ_FpMOZgyg6XcIGBu2OX)). 
+
+
+For eg in our app: 
 ```javascript
 let ref = firebase.database().ref(`/problems/${uid}`);
 let ref = firebase.database().ref(`/problems/${uid}/${key}`);
 ```
 
-It can integrate with authentication methods: `firebase.auth().signOut()`, `firebase.auth().currentUser.uid`, `const user = firebase.auth().currentUser;`, or
+It can also integrate with **authentication methods**:
 ```javascript
-    const currentUserId =
-      firebase.auth().currentUser && firebase.auth().currentUser.uid;
+firebase.auth().signOut()
+firebase.auth().currentUser.uid
+const user = firebase.auth().currentUser;
+const currentUserId =
+  firebase.auth().currentUser && firebase.auth().currentUser.uid;
 ```
 
 **Q: How to get started with Firebase on the web?**
