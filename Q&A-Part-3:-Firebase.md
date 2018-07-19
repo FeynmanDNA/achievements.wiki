@@ -124,7 +124,37 @@ So this API key locates the Firebase project on the Google server, and it is in 
 **Q: How do we understand the Firebase Realtime Database Rules?**
 
 https://firebase.google.com/docs/database/security/ and https://www.youtube.com/watch?time_continue=381&v=PUBnlbjZFAI
- 
+
+**Q: How do we use Firebase authentication?**
+
+[Firecast Video](https://www.youtube.com/watch?v=-OKrloDzGpU&t=0s&index=21&list=PLl-K7zZEsYLmnJ_FpMOZgyg6XcIGBu2OX):
+
+Under this `firebase.auth();` namespace, it will have all the `auth` methods to log users in.
+
+To log users in with Email and passwords, we can use:
+```javascript
+auth.signInWithEmailAndPassword(email, pass);
+```
+
+To create new account using email and password:
+```javascript
+auth.createUserWithEmailAndPassword(email, pass);
+```
+
+If you want to **monitor authentication state**:
+```javascript
+auth.onAuthStateChanged(firebaseUser => {});
+```
+
+**NOTE:** when signing in, the console can raise sign-in error such as "The given sign-in provider is disabled for this Firebase project. Enable it in the Firebase console..." So let's go to the Firebase console, and enable the appropriate sign-in method. Go to Firebase console's Authentication tab's Sign-In Methods, and enable/disable the Sign-In providers.
+
+In our app:
+```javascript
+const authProvider = new firebase.auth.GoogleAuthProvider();
+firebase.auth().signInWithPopup(authProvider);
+firebase.auth().signOut();
+```
+
 **Q: What is Firebase hosting?**
 
 According to Google Firebase [firebase hosting docs](https://firebase.google.com/docs/hosting/):
