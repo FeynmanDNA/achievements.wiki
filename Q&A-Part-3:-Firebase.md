@@ -44,7 +44,7 @@ Firebase console is at `https://console.firebase.google.com`. From that web page
   firebase.initializeApp(config);
 </script>
 ```
-you can retrieve and data from the Firebase Realtime Database by `firebase.database().ref()`. You can synchronize any changes using the `.on()` function (reading can be done with the `on()` method). 
+you can retrieve and data from the Firebase Realtime Database by `firebase.database().ref()`. You can synchronize any changes using the `.on()` function (reading can be done with the `on()` method).
 
 To use the Realtime Database, go to the console's Database tab, and edit the **rules**. To use the database in real-time, the rules can be set to (only during development):
 ```
@@ -124,6 +124,28 @@ So this API key locates the Firebase project on the Google server, and it is in 
 **Q: How do we understand the Firebase Realtime Database Rules?**
 
 https://firebase.google.com/docs/database/security/ and https://www.youtube.com/watch?time_continue=381&v=PUBnlbjZFAI
+
+**Q: How can we read/control the Firebase Realtime Datbase from our app?**
+
+[Firecast video](https://www.youtube.com/watch?v=noB98K6A0TY&t=0s&index=20&list=PLl-K7zZEsYLmnJ_FpMOZgyg6XcIGBu2OX):
+
+```javascript
+// Create references
+// Essentially, the .ref() method gets you to the root of the database,
+// and calling .child() creates a child key.
+dbRefObject = firebase.database().ref().child('object');
+```
+The very useful method is **`.on()`**:
+```javascript
+// calling .on() on the database reference pointing to the .child('object')
+// EventType allows you to control the level of synchronization from the realtime databse
+// "value" is a EventType
+// In "value" EventType, the callback function will be invoked whenever the data at the ref is changed.
+dbRefObject.on(EventType, snap => console.log(snap.val()));
+// the snap here is a data snapshot. The data snapshot is NOT JUST THE DATA.
+// it has many methods like .val() or return key names
+```
+"value" EventType is a catch-all kind of way to synchronize the database to your app. 
 
 **Q: How do we use Firebase authentication?**
 
