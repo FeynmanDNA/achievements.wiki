@@ -150,20 +150,18 @@ https://firebase.google.com/docs/database/security/ and https://www.youtube.com/
 
 ```javascript
 // Create references
-// Essentially, the .ref() method gets you to the root of the database,
-// and calling .child() creates a child key.
 dbRefObject = firebase.database().ref().child('object');
 ```
+Essentially, the **`.ref()`** method gets you to the root of the database, and calling `.child()` creates a child key.
+
 The very useful method is **`.on()`**:
+calling `.on()` on the database reference pointing to the `.child('object')`. EventType allows you to control the level of synchronization from the realtime databse. "value" is an EventType. In "value" EventType, the callback function will be invoked whenever the data at the ref is changed.
 ```javascript
-// calling .on() on the database reference pointing to the .child('object')
-// EventType allows you to control the level of synchronization from the realtime databse
-// "value" is a EventType
-// In "value" EventType, the callback function will be invoked whenever the data at the ref is changed.
 dbRefObject.on(EventType, snap => console.log(snap.val()));
-// the snap here is a data snapshot. The data snapshot is NOT JUST THE DATA.
-// it has many methods like .val() or return key names
 ```
+
+The `snap` here is a data snapshot. The data snapshot is NOT JUST THE DATA. Tt has many methods like `.val()` or to return key names.
+
 "value" EventType is a catch-all kind of way to synchronize the database to your app. It is good for **sync object changes**. 
 
 Besides "value" event, there are also child event types for **sync list changes** with Firebase Realtime Database, such as:
