@@ -20,7 +20,7 @@ componentDidMount() {
   );
 }
 ```
-`.on('value', () => {})` creates a realtime listener and allows us to synchronize date objects in realtime, and we always attach it onto a reference that points at a spot in our database (from this [Frecase](https://www.youtube.com/watch?v=p4XTMvagQ2Q&index=14&list=PLl-K7zZEsYLmnJ_FpMOZgyg6XcIGBu2OX)). 
+`.on('value', () => {})` creates a realtime listener and allows us to synchronize date objects in realtime, and we always attach it onto a reference that points at a spot in our database (from this [Firecast video](https://www.youtube.com/watch?v=p4XTMvagQ2Q&index=14&list=PLl-K7zZEsYLmnJ_FpMOZgyg6XcIGBu2OX)). 
 
 
 For eg in our app: 
