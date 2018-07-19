@@ -145,7 +145,14 @@ dbRefObject.on(EventType, snap => console.log(snap.val()));
 // the snap here is a data snapshot. The data snapshot is NOT JUST THE DATA.
 // it has many methods like .val() or return key names
 ```
-"value" EventType is a catch-all kind of way to synchronize the database to your app. 
+"value" EventType is a catch-all kind of way to synchronize the database to your app. It is good for **sync object changes**. 
+
+Besides "value" event, there are also child event types for **sync list changes** with Firebase Realtime Database, such as:
+```javascript
+.on("child_added", callback());
+.on("child_changed", callback());
+.on("child_removed", callback());
+```
 
 **Q: How do we use Firebase authentication?**
 
