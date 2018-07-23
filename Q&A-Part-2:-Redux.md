@@ -50,3 +50,19 @@ The third and last principle of Redux is: All Redux applications have to impleme
 The **state mutations in your app need to be described as a pure function** that takes the previous state and the action being dispatched and returns the next state of your application.
 
 Inside any Redux application, there is one particular function that takes the state of the whole application and the action being dispatched and returns the next state of the whole application. **It is important that it does not modify the state given to it. It has to be pure, so it has to return a new object.**
+
+
+***
+
+**Redux: Store Methods**
+
+```javascript
+const { createStore } = Redux;
+const store = createSotre(YourReducer);
+```
+
+The `store` binds together the three Redux principles. 
+
+* `store.getState();`
+* `store.dispatch({ type: "INCREMENT" });`
+* `subscribe(() => {});`
