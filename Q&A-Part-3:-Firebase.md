@@ -3,7 +3,7 @@
 Firebase is **Backend as a Service(BaaS)**. It can do analytics, adwords, authentication, NOSQL database, hosting via globally distributed CDNs. It is on the cloud with stability, security and scalability issues taken care of by the cloud provider -- Google. 
 
 It provides a **realtime database**, based on JSON/NOSQL. The values can be changed with simple functions [from doc](https://firebase.google.com/docs/reference/js/firebase.database.Reference):
-> You can **reference the root or child location in your Database **by calling **`firebase.database().ref()`** or **`firebase.database().ref("child/path")`**.
+> You can **reference the root or child location in your Database** by calling **`firebase.database().ref()`** or **`firebase.database().ref("child/path")`**.
 
 > **Writing is done with the `set()` method** and **reading can be done with the `on()` method**
 
