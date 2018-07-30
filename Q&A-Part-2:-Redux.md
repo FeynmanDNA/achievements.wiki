@@ -74,14 +74,14 @@ On the opposite, impure functions may call the database or the network, they may
 
 From [Official docs](https://redux.js.org/basics/reducers):
 
-Reducer is named as such in Redux because it is the **reducer** usually passed to `Array.prototype.reduce()` *[this article](https://www.airpair.com/javascript/javascript-array-reduce) and [MDN docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce)*:
+Reducer is named as such in Redux because it is the **reducer** usually passed to `Array.prototype.reduce(reducer, initialValue)` *[this article](https://www.airpair.com/javascript/javascript-array-reduce) and [MDN docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce)*:
 
 ```javascript
-const reduceWithoutReducer = [1,2,3].reduce((total, sum) => {
-  return total + sum;
-}, 0); 
+const reduceWithoutReducer = [1,2,3].reduce((accumulatedValue, nextItem) => {
+  return accumulatedValue + nextItem;
+}, 0); // reduced to a value of 6;
 
-const reducer = (total, sum) => (total+sum);
+const reducer = (accumulatedValue, nextItem) => (accumulatedValue + nextItem);
 const reduceWithReducer = [1,2,3].reduce(reducer, 0);
 ```
- 
+Similarly, in Redux's reducer: **`(state, action) => newAccumulatedState`**. 
