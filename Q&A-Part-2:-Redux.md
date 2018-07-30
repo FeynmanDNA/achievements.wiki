@@ -6,7 +6,7 @@
 
 ![reduxState](https://github.com/FeynmanDNA/achievements/blob/kyWiki/wiki_images/wiki_redux_reduxstateimg.jpeg)
 
-3. The workflow of Redux is summarized in this picture from [link](https://medium.freecodecamp.org/how-to-model-the-behavior-of-redux-apps-using-statecharts-5e342aad8f66), note the end-result is UI responding to state change with `render()`:
+3. The workflow of Redux is summarized in this picture from [link](https://medium.freecodecamp.org/how-to-model-the-behavior-of-redux-apps-using-statecharts-5e342aad8f66), note the end-result is **`UI = render(data)`**, and the *data/states* are managed by Redux's store:
 
 ![reduxWorkFlow](https://github.com/FeynmanDNA/achievements/blob/kyWiki/wiki_images/wiki_redux_reduxworkflow.jpeg)
 
@@ -39,6 +39,8 @@ picture from [link](http://arqex.com/1087/using-redux-devtools-without-redux)
 
 **Q: What are Pure and Impure functions?**
 
+[From Dan's Egghead tutorials](https://egghead.io/lessons/react-redux-the-single-immutable-state-tree)
+
 ```javascript
 // Pure functions
 function Square(x) {
@@ -68,15 +70,18 @@ function squareAll(items) {
 
 On the opposite, impure functions may call the database or the network, they may have side effects, they may operate on the DOM, and they may override the values that you pass to them. This is going to be an important distinction because some of the functions that you're going to write in Redux have to be pure, and you need to be mindful of that.
 
-**Q: What are Store Methods in Redux?**
+**Q: What is a reducer?**
+
+From [Official docs](https://redux.js.org/basics/reducers):
+
+Reducer is named as such in Redux because it is the **reducer** usually passed to `Array.prototype.reduce()` *[this article](https://www.airpair.com/javascript/javascript-array-reduce) and [MDN docs](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/Reduce)*:
 
 ```javascript
-const { createStore } = Redux;
-const store = createSotre(YourReducer);
+const reduceWithoutReducer = [1,2,3].reduce((total, sum) => {
+  return total + sum;
+}, 0); 
+
+const reducer = (total, sum) => (total+sum);
+const reduceWithReducer = [1,2,3].reduce(reducer, 0);
 ```
-
-The `store` binds together the three Redux principles. 
-
-* `store.getState();`
-* `store.dispatch({ type: "INCREMENT" });`
-* `subscribe(() => {});`
+ 
