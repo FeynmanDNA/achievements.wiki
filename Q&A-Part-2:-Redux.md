@@ -2,9 +2,14 @@
 
 1. According to the Redux's [github page](https://github.com/reduxjs/redux), Redux is a "Predictable **state container** for JavaScript apps". State is the data stored in React components, and separation of data and code will make maintaining a big app easier.
 
-2. Redux is essentially a data management tool. React's design is to break down an app to many smaller components, but when these components need to interact with each other like passing data, the data flow can get quite messy. With Redux, all the data to be monitored are stored in a **Store**, and data management becomes more straight-forward. See this picture below:
+2. Redux is essentially a data management tool. React's design is to break down an app to many smaller components, but when these components need to interact with each other like passing data, the data flow can get quite messy. With Redux, all the data to be monitored are stored in a **Store**, and data management becomes more straight-forward. See this picture below from [link](https://medium.com/@mohandere/integrating-create-react-app-redux-react-router-redux-observable-bootstrap-altogether-216db97e89a3):
 
-3. The workflow of Redux is summarized in this picture:
+![reduxState](https://github.com/FeynmanDNA/achievements/blob/kyWiki/wiki_images/wiki_redux_reduxstateimg.jpeg)
+
+3. The workflow of Redux is summarized in this picture from [link](https://medium.freecodecamp.org/how-to-model-the-behavior-of-redux-apps-using-statecharts-5e342aad8f66), note the end-result is UI responding to state change with `render()`:
+
+![reduxWorkFlow](https://github.com/FeynmanDNA/achievements/blob/kyWiki/wiki_images/wiki_redux_reduxworkflow.jpeg)
+
  
 **Q: What are the three design principles of Redux?**
 
@@ -22,13 +27,15 @@ Components do not need to know how the states are being changed, it just need to
 
 Now you know the second principle of Redux -- the state is read only. The only way to change the state tree is by dispatching an action. An action is a plain JavaScript object, describing in the minimal way what changed in the application. Whether it is initiated by a network request or by user interaction, any data that gets into the Redux application gets there by actions.
 
-
 3. The third and last principle of Redux is: All Redux applications have to implement **the reducer: a function that calculates the next state tree based on the previous state tree and the action being dispatched, to DESCRIBE STATE MUTATION**
 
 The **state mutations in your app need to be described as a pure function** that takes the previous state and the action being dispatched and returns the next state of your application.
 
 Inside any Redux application, there is one particular function that takes the state of the whole application and the action being dispatched and returns the next state of the whole application. **It is important that it does not modify the state given to it. It has to be pure, so it has to return a new object.**
 
+![reduxstoreandaction](https://github.com/FeynmanDNA/achievements/blob/kyWiki/wiki_images/wiki_redux_reduxstoreandaction.png)
+
+picture from [link](http://arqex.com/1087/using-redux-devtools-without-redux)
 
 **Q: What are Pure and Impure functions?**
 
