@@ -88,7 +88,7 @@ Similarly, in Redux's reducer: **`(state, action) => newAccumulatedState`**.
 
 **Q: When does Redux needs middleware? And what is Redux middleware?**
 
-![ReduxMiddleware](https://github.com/FeynmanDNA/achievements/blob/kyWiki/wiki_images/wiki_redux_middlewareflow.jpeg)
+![ReduxMiddleware](https://github.com/FeynmanDNA/achievements/blob/kyWiki/wiki_images/wiki_redux_middlewareflow.jpeg) *[img source](https://medium.com/innovatube/redux-th%E1%BA%ADt-l%C3%A0-%C4%91%C6%A1n-gi%E1%BA%A3n-ph%E1%BA%A7n-cu%E1%BB%91i-4155b1cfed03)*
 
 Redux without any other third-party libraries is unable to deal with asynchronous actions, for example. So when we need to fetch ajax data we have to use middleware. According to redux official [docs](https://redux.js.org/advanced/middleware):
 > provides a **third-party extension** point between dispatching an action, and the moment it reaches the reducer. **People use Redux middleware for logging, crash reporting, talking to an asynchronous API, routing, and more**.
@@ -103,4 +103,4 @@ Some of the middleware libraries used in this app are:
 
 **Q: How is the redux-devtools-extension being used in this app?**
 
-The development tool we used is [Redux-devtools-extension](https://github.com/zalmoxisus/redux-devtools-extension). First install the extension for your browser. Then in the app, you can either install a npm package `npm install --save-dev redux-devtools-extension`, or modify the `createStore()` with `window.__REDUX_DEVTOOLS_EXTENSION__` / `window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__`.
+The development tool we used is [Redux-devtools-extension](https://github.com/zalmoxisus/redux-devtools-extension). First install the extension for your browser. Then in the app, you can either install a npm package `npm install --save-dev redux-devtools-extension`, or modify the `createStore()` with `window.__REDUX_DEVTOOLS_EXTENSION__` or `window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__`.
