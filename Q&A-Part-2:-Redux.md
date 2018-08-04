@@ -84,7 +84,22 @@ const reduceWithoutReducer = [1,2,3].reduce((accumulatedValue, nextItem) => {
 const reducer = (accumulatedValue, nextItem) => (accumulatedValue + nextItem);
 const reduceWithReducer = [1,2,3].reduce(reducer, 0);
 ```
-Similarly, in Redux's reducer: **`(state, action) => newAccumulatedState`**. 
+Similarly, in Redux's reducer: **`(state, action) => newAccumulatedState`**.
+
+**Q: When does Redux needs middleware? And what is Redux middleware?**
+
+![ReduxMiddleware](https://github.com/FeynmanDNA/achievements/blob/kyWiki/wiki_images/wiki_redux_middlewareflow.jpeg)
+
+Redux without any other third-party libraries is unable to deal with asynchronous actions, for example. So when we need to fetch ajax data we have to use middleware. According to redux official [docs](https://redux.js.org/advanced/middleware):
+> provides a **third-party extension** point between dispatching an action, and the moment it reaches the reducer. **People use Redux middleware for logging, crash reporting, talking to an asynchronous API, routing, and more**.
+
+Please note that middleware is in between **`action`** and **`reducer`**.
+
+Some of the middleware libraries used in this app are:
+- **redux-logger** for automatic logging of store/action changes
+- **redux-thunk** "allows you to write action creators that return a function instead of an action"
+- **redux-saga** for more `async actions`
+- **connected-react-router** for routing
 
 **Q: How is the redux-devtools-extension being used in this app?**
 
