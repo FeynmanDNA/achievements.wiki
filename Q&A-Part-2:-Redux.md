@@ -85,3 +85,7 @@ const reducer = (accumulatedValue, nextItem) => (accumulatedValue + nextItem);
 const reduceWithReducer = [1,2,3].reduce(reducer, 0);
 ```
 Similarly, in Redux's reducer: **`(state, action) => newAccumulatedState`**. 
+
+**Q: How is the redux-devtools-extension being used in this app?**
+
+The development tool we used is [Redux-devtools-extension](https://github.com/zalmoxisus/redux-devtools-extension). First install the extension for your browser. Then in the app, you can either install a npm package `npm install --save-dev redux-devtools-extension`, or modify the `createStore()` with `window.__REDUX_DEVTOOLS_EXTENSION__` / `window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__`.
