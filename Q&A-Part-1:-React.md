@@ -73,7 +73,28 @@ To specify `isSuggesting` flag manually in URL, add the URL parameter before the
 
 **Q: What is the hash key doing in the URL?**
 
-From https://medium.com/@pshrmn/a-simple-react-router-v4-tutorial-7f23ff27adf. 
+Before commit [e6a06b](https://github.com/NUS-ALSET/achievements/commit/e6a06b732425b5009b9ee8927c97cbd56f561f7a#diff-b9cfc7f2cdf78a7f4b91a753d10865a2), we used the `HashRouter` from `react-router-dom` to differentiate the URL routing. 
+
+After that commit, we switched to `connected-react-router` library:
+```javascript
+// /src/containers/AppFrame/AppFrame.js
+import { Route } from "react-router-dom";
+import { ConnectedRouter as Router } from "connected-react-router";
+```
+
+and from /src/App.js pass the `history` props to /src/containers/AppFrame/AppFrame.js:
+```javascript
+// /src/App.js
+import { createHashHistory } from "history"; // Hash History used in this app
+const history = createHashHistory();
+const store = configureStore(undefined, history);
+<AppFrame history={history}/>
+
+// /src/containers/AppFrame/AppFrame.js
+<Router history={history}>
+```
+
+The `history` library works alongside `react-router-dom` library, and both are from ReactTraining ([github](https://github.com/ReactTraining/history). 
 
 **Q: Some of the Components in this app are returning `<Fragment>{child elements}</Fragment>`. What is the `<Fragment />` here?**
 
