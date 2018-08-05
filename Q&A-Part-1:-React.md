@@ -82,7 +82,7 @@ import { Route } from "react-router-dom";
 import { ConnectedRouter as Router } from "connected-react-router";
 ```
 
-and from /src/App.js pass the `history` props to /src/containers/AppFrame/AppFrame.js:
+/src/App.js pass the `history` props to /src/containers/AppFrame/AppFrame.js:
 ```javascript
 // /src/App.js
 import { createHashHistory } from "history"; // Hash History used in this app
@@ -94,7 +94,11 @@ const store = configureStore(undefined, history);
 <Router history={history}>
 ```
 
-The `history` library works alongside `react-router-dom` library, and both are from ReactTraining ([github](https://github.com/ReactTraining/history). 
+The `history` library works alongside `react-router-dom` library, and both are from ReactTraining ([github](https://github.com/ReactTraining/history)).
+
+Hash history usually will work _without any server configuration_. The URL will look something like: index.html
+
+For more discussion see this StackOverflow page [link](https://stackoverflow.com/questions/35015155/react-router-why-the-preference-for-browserhistory-over-hashhistory/42157741#42157741) :1st_place_medal: 
 
 **Q: Some of the Components in this app are returning `<Fragment>{child elements}</Fragment>`. What is the `<Fragment />` here?**
 
