@@ -247,6 +247,6 @@ firebase deploy without project option takes this value from `.firebaserc` (http
 
 If you use existing firebase project then you need only `npm|yarn start`
 
-
-
+***
+**Q: Is Firebase implementing a socket connection under the hood? If so, how do we disconnect/connect to the socket?**
 
