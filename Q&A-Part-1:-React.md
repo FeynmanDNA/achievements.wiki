@@ -96,7 +96,7 @@ const store = configureStore(undefined, history);
 
 The `history` library works alongside `react-router-dom` library, and both are from ReactTraining ([github](https://github.com/ReactTraining/history)).
 
-Hash history usually will work _without any server configuration_. The URL will look something like: index.html
+Hash history usually will work _without any server configuration_. The URL will look something like: http://www.example.com/#/route1/route2/
 
 For more discussion see this StackOverflow page [link](https://stackoverflow.com/questions/35015155/react-router-why-the-preference-for-browserhistory-over-hashhistory/42157741#42157741) :1st_place_medal: 
 
