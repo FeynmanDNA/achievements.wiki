@@ -86,7 +86,7 @@ const reduceWithReducer = [1,2,3].reduce(reducer, 0);
 ```
 Similarly, in Redux's reducer: **`(state, action) => newAccumulatedState`**.
 
-**Q: When does Redux needs middleware? And what is Redux middleware?**
+**Q: When does Redux need middleware? And what is Redux middleware?**
 
 ![ReduxMiddleware](https://github.com/FeynmanDNA/achievements/blob/kyWiki/wiki_images/wiki_redux_middlewareflow.jpeg) *[img source](https://medium.com/innovatube/redux-th%E1%BA%ADt-l%C3%A0-%C4%91%C6%A1n-gi%E1%BA%A3n-ph%E1%BA%A7n-cu%E1%BB%91i-4155b1cfed03)*
 
