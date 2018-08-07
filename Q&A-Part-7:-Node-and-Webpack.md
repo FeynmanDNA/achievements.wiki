@@ -22,6 +22,24 @@ console.log(m);        // will log 12
 **`require()`** works for both Node and ES6. In Node, `require()` is linked to the `module.exports` object.
 
 
+**Q: How does the `package.json`'s scripts interact with the `react-scripts`?**
+
+This project is bootstrapped with Facebook's [Create-React-App](https://github.com/facebook/create-react-app). And `react-scripts` is a key dependency library for `create-react-app`, it is the **portal for any customized configuration setup**. The scripts that `react-scripts` run are specified in `/node_modules/react-scripts/scripts/`. So when you run scripts in the `package.json`:
+```javascript
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+```
+You are asking `react-scripts` to run the scripts like `/node_modules/react-scripts/scripts/start.js` or `/node_modules/react-scripts/scripts/build.js` to do tasks like:
+- set up a `webpack-dev-server`
+- set up an http server based on `express`
+- ESlint and babel etc...
+
+
+
+
+
+
 
 
 
