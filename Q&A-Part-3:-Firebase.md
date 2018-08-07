@@ -215,7 +215,7 @@ For example, the domains we have for this project are `https://achievements-prod
 
 **Q: Where does `/src/firebase.json` and `/src/.firebaserc` come from?**
 
-[Frebase Youtube Tutorial](https://www.youtube.com/watch?time_continue=17&v=meofoNuK3vo) and [official doc](https://firebase.google.com/docs/cli/):
+[Firebase Youtube Tutorial](https://www.youtube.com/watch?time_continue=17&v=meofoNuK3vo) and [official doc](https://firebase.google.com/docs/cli/):
 
 To get your app deployed using Firebase, you can use Firebase CLI. 
 > The Firebase CLI makes it easy to **set up** a new Hosting project, **run a local development server**, and **deploy** content.
