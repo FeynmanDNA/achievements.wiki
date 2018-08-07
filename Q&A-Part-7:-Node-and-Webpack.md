@@ -116,7 +116,7 @@ const HOST = process.env.HOST || '0.0.0.0';
 
 **Q: Where are the webpack configs for the app?**
 
-Since we choose not to `eject` this creat-react-app, so we rely on the `react-scripts` to take care of the webpack configurations in `/node_modules/react-scripts/config`:
+Since we choose not to `eject` this creat-react-app, we rely on the `react-scripts` to take care of the webpack configurations in `/node_modules/react-scripts/config`:
 ```
 /node_modules/react-scripts/config/
 ├── env.js
