@@ -114,6 +114,23 @@ const HOST = process.env.HOST || '0.0.0.0';
     });
 ```
 
+**Q: Where are the webpack configs for the app?**
+
+Since we choose not to `eject` this creat-react-app, so we rely on the `react-scripts` to take care of the webpack configurations in `/node_modules/react-scripts/config`:
+```
+/node_modules/react-scripts/config/
+├── env.js
+├── jest
+│   ├── babelTransform.js
+│   ├── cssTransform.js
+│   └── fileTransform.js
+├── paths.js
+├── polyfills.js
+├── webpack.config.dev.js
+├── webpack.config.prod.js
+└── webpackDevServer.config.js
+```
 
 
-
+***
+**Q: Then what is the webpack.config.js used for?**
