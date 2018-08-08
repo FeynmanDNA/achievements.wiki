@@ -20,11 +20,17 @@ In particular, `npm run-script coverage` is instructed to run the following scri
 ```
 `CI=true` sets the `process.env.CI` to `true`, and according to the `/node_modules/react-scripts/scripts/test.js`, `--watch` mode is disabled when running testing. 
 
-Travis CI runs `test` (with `--coverage` enabled) as a automatic service linked to this Github project.
+Travis CI runs `test` (with `--coverage` enabled) as an automatic service linked to this Github project.
 
 **Q: How do we do unit testing for this app?**
 
-Unit testing is done with `jest` library (the default testing tool used by `react-scripts`). 
+Unit testing is done with [jest](https://github.com/facebook/jest) library (the default testing tool used by `react-scripts`).
+
+The basic usage of jest for unit testing is to create a yourJSfile.test.js for yourJSfile.js, with `jest` methods like `test();` with `expect().toBe();`. 
+
+
+
+***
 
 
 * Test Runner: edp-test karma
