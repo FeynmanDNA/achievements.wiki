@@ -2,7 +2,7 @@
 
 [Firecast video](https://www.youtube.com/watch?v=QLVzozWDYAs&index=13&list=PLl-K7zZEsYLmnJ_FpMOZgyg6XcIGBu2OX):
 
-Travis CI is a continuous integration (CI) service that help you set up your github repos to deploy to a Firebase hosting after a successful git push/pull request. 
+Travis CI is a continuous integration (CI) service that help you set up your github repos to deploy to a hosting (in our cass Firebase) after a successful git push/pull request. 
 
 Usually, with local command line tool, you can deploy to Firebase hosting with just one command: `firebase deploy` (given you are logged in locally and have access to `deploy`). But when you do continuous integration, you might not have access to the local login, so you will need a `--token` flag after the `firebase deploy` command, and the `--token` takes a `$FIREBASE_TOKEN`. The firebase token can be gotten by `firebase login:ci` in the command line, and this will take you to the browser to login and print you the Firebase Token. 
 
@@ -58,8 +58,28 @@ So summary:
 
 **local --> Github --> Travis --> Firebase Hosting**
  
-**Q: What is the use of .travis.yml in the app? In the current prod-branch, the deploy’s project is assigned to “achievements-prod”, but the master branch’s deploy’s project is assigned to “achievements-dev”. How does changing the project here affect the firebase database?**
+**Q: How does Travis CI select which `branch` to run**
 
-It selects different databases at Travis build. As far as I know, achievements-prod doesn’t use travis at all but achievements-dev and testing versions are.
+In our `.travis.yml`, we specify the `git branch` here:
+```yml
+branches:
+  only:
+    - master
+```
+So only `master branch` will have the scripts in the yml file run in it.
+
+**Q: What the badges shown in our README.md?**
+
+Travis CI and other services in the Github ecosystem usually provide a nice-looking badge in the form a SVG (Scalable Vector Graphics) file for people to paste in the Github pages.
+
+For example, the Travis CI's badge for our repo can be accessed on the Travis page's image URL:
+_[https://travis-ci.org/NUS-ALSET/achievements.svg?branch=master](https://travis-ci.org/NUS-ALSET/achievements.svg?branch=master)_
+
+![Build Status](https://travis-ci.org/NUS-ALSET/achievements.svg?branch=master)
+
+You can also make your own badges from this website: [http://shields.io/](http://shields.io/)
+
+![YourBadge](https://img.shields.io/badge/ALSET-True-blue.svg)
+![YourBadge2](https://img.shields.io/badge/OpenSource-social-yellow.svg)
 
 
