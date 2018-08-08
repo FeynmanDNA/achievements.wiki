@@ -9,7 +9,7 @@ script:
 Whenever the Github repo online has `push` or `pull request` actions, Travis CI will automatically run `.travis.yml`'s npm run-scripts on its cloud server. 
 
 In particular, `npm run-script coverage` is instructed to run the following script `CI=true react-scripts test --env=jsdom --coverage` in our `package.json`:
-```javascript:
+```javascript
   ...
   "scripts": {
     "build": "react-scripts build",
@@ -20,7 +20,7 @@ In particular, `npm run-script coverage` is instructed to run the following scri
 ```
 `CI=true` sets the `process.env.CI` to `true`, and according to the `/node_modules/react-scripts/scripts/test.js`, `--watch` mode is disabled when running testing. 
 
-Travis CI runs `test` with `--coverage` enabled automatically for this Github project. 
+Travis CI runs `test` (with `--coverage` enabled) as a automatic service linked to this Github project.
 
 **Q: How do we do unit testing for this app?**
 
