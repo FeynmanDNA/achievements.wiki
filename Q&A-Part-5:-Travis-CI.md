@@ -6,9 +6,11 @@ Travis CI is a continuous integration (CI) service that help you set up your git
 
 Usually, with local command line tool, you can deploy to Firebase hosting with just one command: `firebase deploy` (given you are logged in locally and have access to `deploy`). But when you do continuous integration, you might not have access to the local login, so you will need a `--token` flag after the `firebase deploy` command, and the `--token` takes a `$FIREBASE_TOKEN`. The firebase token can be gotten by `firebase login:ci` in the command line, and this will take you to the browser to login and print you the Firebase Token. 
 
-With Travis CI, it can do a build, and make sure the test pass, push to Firebase hosting etc. 
+With Travis CI, it can do a build, and make sure the test pass, push to Firebase hosting etc.
 
-To instruct Travis what to do when you push to the github repo, create a file `.travis.yml`. **.travis.yml** is a configuration file that tells Travis everything it needs to do when you git push. 
+To instruct Travis what to do when you push to the github repo, create a file `.travis.yml`. **`.travis.yml` is a configuration file that tells Travis everything it needs to do when you git push**.
+
+Basically after you link your Github repo to Travis CI website, Travis CI will look for this instruction sheet travis.yml, and execute the instructions on their side.
 
 In the `.travis.yml` file, you can specify the language to use is `node.js`, and node's version. And specify the `script` to run. 
 
