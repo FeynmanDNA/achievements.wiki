@@ -1,5 +1,39 @@
+**Q: How does continuous integration help with testing?**
+
+The continuous integration (CI) tool we use in this project is Travis CI (see Wiki page on Node and Travis). As specified in the `.travis.yml` file:
+```yml
+script:
+- npm run-script build
+- npm run-script coverage
+```
+Whenever the Github repo online has `push` or `pull request` actions, Travis CI will automatically run `.travis.yml`'s npm run-scripts on its cloud server. 
+
+In particular, `npm run-script coverage` is instructed to run the following script `CI=true react-scripts test --env=jsdom --coverage` in our `package.json`:
+```javascript:
+  ...
+  "scripts": {
+    "build": "react-scripts build",
+    "test": "CI=true react-scripts test --env=jsdom",
+    "coverage": "CI=true react-scripts test --env=jsdom --coverage",
+  }
+}
+```
+`CI=true` sets the `process.env.CI` to `true`, and according to the `/node_modules/react-scripts/scripts/test.js`, `--watch` mode is disabled when running testing. 
+
+Travis CI runs `test` with `--coverage` enabled automatically for this Github project. 
+
+**Q: How do we do unit testing for this app?**
+
+Unit testing is done with `jest` library (the default testing tool used by `react-scripts`). 
+
+
 * Test Runner: edp-test karma
 * Testing Framework: jasmine mocha qunit Jest
 * Assertion library: expect.js should chai
 * Coverage library: istanbul
+
 [reference](http://efe.baidu.com/blog/front-end-continuous-integration-tools/)
+
+***
+Assertion library: expect(window.r).to.be(undefined);
+
