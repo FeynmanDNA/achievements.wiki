@@ -68,14 +68,14 @@ branches:
 ```
 So only `master branch` will have the scripts in the yml file run in it.
 
-**Q: What the badges shown in our README.md?**
+**Q: What are the badges shown in our README.md?**
 
 Travis CI and other services in the Github ecosystem usually provide a nice-looking badge in the form a SVG (Scalable Vector Graphics) file for people to paste in the Github pages.
 
 For example, the Travis CI's badge for our repo can be accessed on the Travis page's image URL:
 _[https://travis-ci.org/NUS-ALSET/achievements.svg?branch=master](https://travis-ci.org/NUS-ALSET/achievements.svg?branch=master)_
 
-![Build Status](https://travis-ci.org/NUS-ALSET/achievements.svg?branch=master)
+![Build Status](https://api.travis-ci.org/NUS-ALSET/achievements.svg?branch=master)
 
 You can also make your own badges from this website: [http://shields.io/](http://shields.io/)
 
