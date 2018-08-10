@@ -1,3 +1,10 @@
+***
+for JS testing, this article is very helpful: [reference](https://medium.com/welldone-software/an-overview-of-javascript-testing-in-2018-f68950900bc3)
+
+
+
+***
+
 **Q: How does continuous integration help with testing?**
 
 The continuous integration (CI) tool we use in this project is Travis CI (see Wiki page on Node and Travis). As specified in the `.travis.yml` file:
