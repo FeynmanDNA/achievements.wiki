@@ -5,6 +5,16 @@ To quote MPJ ([Youtube Video](https://www.youtube.com/watch?v=Eu35xM76kKY)):
 
 > My main motivation for doing unit testing is to keep complexity from overwhelming me... a new piece of code always starts out simple but very quickly gets too much to keep all in our heads.
 
+***
+
+
+**Q: How do we do unit testing for this app?**
+
+Unit testing is done with [jest](https://github.com/facebook/jest) library (the default testing tool used by `react-scripts`). It includes both an assertion library and a mocking library out of the box.
+
+The basic usage of jest for unit testing is to create a yourJSfile.test.js for yourJSfile.js, with `jest` methods like `test();`, `it();` and `expect().toBe();`. 
+
+
 
 ***
 for JS testing, this article is very helpful: [reference](https://medium.com/welldone-software/an-overview-of-javascript-testing-in-2018-f68950900bc3)
@@ -36,12 +46,6 @@ In particular, `npm run-script coverage` is instructed to run the following scri
 `CI=true` sets the `process.env.CI` to `true`, and according to the `/node_modules/react-scripts/scripts/test.js`, `--watch` mode is disabled when running testing. 
 
 Travis CI runs `test` (with `--coverage` enabled) as an automatic service linked to this Github project.
-
-**Q: How do we do unit testing for this app?**
-
-Unit testing is done with [jest](https://github.com/facebook/jest) library (the default testing tool used by `react-scripts`).
-
-The basic usage of jest for unit testing is to create a yourJSfile.test.js for yourJSfile.js, with `jest` methods like `test();` with `expect().toBe();`. 
 
 
 
