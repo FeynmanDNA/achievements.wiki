@@ -1,3 +1,11 @@
+**Q: Why do we need unit testing?**
+
+To quote MPJ ([Youtube Video](https://www.youtube.com/watch?v=Eu35xM76kKY)):
+> I think of Unit testing as a software development technique where you break your software up into small, isolated units and write automated tests that ensure that each unit works as expected.
+
+> My main motivation for doing unit testing is to keep complexity from overwhelming me... a new piece of code always starts out simple but very quickly gets too much to keep all in our heads.
+
+
 ***
 for JS testing, this article is very helpful: [reference](https://medium.com/welldone-software/an-overview-of-javascript-testing-in-2018-f68950900bc3)
 
