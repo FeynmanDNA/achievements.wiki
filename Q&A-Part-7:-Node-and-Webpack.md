@@ -130,7 +130,4 @@ Since we choose not to `eject` this creat-react-app, we rely on the `react-scrip
 ├── webpack.config.prod.js
 └── webpackDevServer.config.js
 ```
-
-
-***
-**Q: Then what is the webpack.config.js used for?**
+the webpack.config.js used for?**
