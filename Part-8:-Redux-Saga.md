@@ -48,6 +48,7 @@ When does it know when we need the return response, and not iterate the response
 - Take
 - Race
 - Cancelled
+- **Pauses generator execution until resolution**
 
 **NON-BLOCKING**
 - PUT
@@ -55,6 +56,23 @@ When does it know when we need the return response, and not iterate the response
 - SPAWN
 - CANCEL
 - ACTIONCHANNEL
+- **initiates and continues, same thread or separate, can be cancelled, special testing utils**
+
+We can do whatever side-effects we need, be it ajax, blah blah, just wrap the side effects inside the built-in commands.
+
+### Call & Put
+
+**CALL** (blocking effect)
+```
+call(fn, ...args)
+```
+
+**PUT** (non-blocking effect)
+```
+takes object, dispatches action (Success Action)
+```
+
+
 
 
 
