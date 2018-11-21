@@ -35,6 +35,28 @@ gen.next()
 gen.next()
 ```
 
+### Sagas vs Middleware
+
+How does our Sagas middleware know when we want to wait for one of our side-effects to return to use later in our function?
+
+When does it know when we need the return response, and not iterate the responses really quickly, and leave us with a bunch of undefined, because we are waiting for a promise to resolve?
+
+**We solve this issues by using the commands that come built in with Sagas**
+
+**BLOCKING**
+- Call
+- Take
+- Race
+- Cancelled
+
+**NON-BLOCKING**
+- PUT
+- FORK
+- SPAWN
+- CANCEL
+- ACTIONCHANNEL
+
+
 
 
 
