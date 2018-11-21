@@ -1,6 +1,3 @@
-### Wiki Home
-* [Home](https://github.com/FeynmanDNA/achievements/wiki)
-
 ### Developer Guide
 * [Get Started with Development](https://github.com/FeynmanDNA/achievements/wiki/Get-Started-With-Development)
 * [Part 0 - Testing](https://github.com/FeynmanDNA/achievements/wiki/Part-0:-Testing)
